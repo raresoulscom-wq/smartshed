@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root { --shed:#2c4a3b; --deep:#1f3529; --pipe:#8a9298; --ink:#17201b; --muted:#4c5a52; --amber:#f2b705;
+          --paper:#fff; --line:#d5dcd7; --mint:#e4efe7; --u: 1vmin; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--shed); color: #fff;
+               font-family: "Public Sans", sans-serif; }
+  .stage { position: absolute; inset: 0; background: var(--shed); }
+  .stage::before { content: ""; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(var(--u)*22), rgba(0,0,0,.16) calc(var(--u)*22) calc(var(--u)*22.3)); }
+  .pipe { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--u)*2.2); background: linear-gradient(var(--pipe), #6f777c); }
+  .scene { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+           gap: calc(var(--u)*7); padding: calc(var(--u)*7) calc(var(--u)*8) calc(var(--u)*9); opacity: 0; }
+  .portrait .scene { flex-direction: column; gap: calc(var(--u)*5); padding: calc(var(--u)*10) calc(var(--u)*7) calc(var(--u)*12); }
+  h1, .big { font-family: "Barlow Condensed", sans-serif; font-weight: 700; line-height: .95; }
+  .cap { max-width: calc(var(--u)*70); }
+  .portrait .cap { max-width: none; text-align: left; width: 100%; }
+  .cap h1 { font-size: calc(var(--u)*9); margin-bottom: calc(var(--u)*2.5); }
+  .cap p { font-size: calc(var(--u)*3.4); line-height: 1.35; color: #e3ebe6; }
+  .portrait .cap h1 { font-size: calc(var(--u)*11.5); }
+  .portrait .cap p { font-size: calc(var(--u)*4.6); }
+  .big { font-size: calc(var(--u)*30); color: var(--amber); letter-spacing: -.01em; }
+  .portrait .big { font-size: calc(var(--u)*36); }
+  /* scene 1 */
+  #s1 { flex-direction: column; align-items: flex-start; justify-content: center; }
+  #s1 .lead { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: calc(var(--u)*7); margin-top: calc(var(--u)*1); }
+  #s1 .law { font-size: calc(var(--u)*3.6); line-height: 1.35; color: #e3ebe6; max-width: calc(var(--u)*120); margin-top: calc(var(--u)*4); }
+  .portrait #s1 .lead { font-size: calc(var(--u)*8.5); }
+  .portrait #s1 .law { font-size: calc(var(--u)*5); }
+  /* phone */
+  .phone { width: calc(var(--u)*46); height: calc(var(--u)*84); background: #0e1512; border-radius: calc(var(--u)*5);
+           padding: calc(var(--u)*1.4); box-shadow: 0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.35); flex: none; }
+  .portrait .phone { width: calc(var(--u)*72); height: calc(var(--u)*112); }
+  .screen { width: 100%; height: 100%; background: #eef2ef; border-radius: calc(var(--u)*3.8); overflow: hidden;
+            display: flex; flex-direction: column; color: var(--ink); }
+  .chathead { background: var(--deep); color: #fff; display: flex; align-items: center; gap: calc(var(--u)*1.6);
+              padding: calc(var(--u)*2.2) calc(var(--u)*2.2); font-weight: 700; font-size: calc(var(--u)*2.4); }
+  .portrait .chathead { font-size: calc(var(--u)*3.4); }
+  .avatar { width: calc(var(--u)*5); height: calc(var(--u)*5); border-radius: 50%; background: var(--amber); color: var(--ink);
+            display: grid; place-items: center; font-family: "Barlow Condensed"; font-size: calc(var(--u)*2.6); }
+  .msgs { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: calc(var(--u)*1.4); padding: calc(var(--u)*2); }
+  .b { max-width: 82%; border-radius: calc(var(--u)*1.8); padding: calc(var(--u)*1.3) calc(var(--u)*1.6);
+       font-size: calc(var(--u)*2.1); line-height: 1.35; box-shadow: 0 1px 2px rgba(0,0,0,.12); opacity: 0; }
+  .portrait .b { font-size: calc(var(--u)*3.1); }
+  .me { align-self: flex-end; background: #d4ecd9; }
+  .bot { align-self: flex-start; background: #fff; }
+  .photo { width: 100%; aspect-ratio: 4/3; border-radius: calc(var(--u)*1.2); margin-bottom: calc(var(--u)*1);
+           background:
+             linear-gradient(transparent 62%, #2c4a3b 62% 66%, transparent 66%),
+             repeating-linear-gradient(90deg, transparent 0 18%, #3b3f42 18% 19.5%),
+             repeating-linear-gradient(0deg, #9c5a43 0 7%, #b7a99a 7% 8%),
+             #9c5a43; }
+  .wave { display: flex; align-items: center; gap: 3px; height: calc(var(--u)*4); }
+  .wave i { display: block; width: calc(var(--u)*.5); background: var(--shed); border-radius: 2px; }
+  .play { width: calc(var(--u)*3.6); height: calc(var(--u)*3.6); border-radius: 50%; background: var(--shed); flex: none;
+          display: grid; place-items: center; }
+  .play::after { content: ""; border-left: calc(var(--u)*1.2) solid #fff; border-top: calc(var(--u)*.75) solid transparent;
+                 border-bottom: calc(var(--u)*.75) solid transparent; margin-left: 3px; }
+  .lock { font-weight: 700; color: var(--shed); }
+  .dots span { display: inline-block; width: calc(var(--u)*1); height: calc(var(--u)*1); border-radius: 50%; background: var(--muted); margin: 0 2px; }
+  /* report */
+  .doc { width: calc(var(--u)*64); background: var(--paper); color: var(--ink); border-radius: calc(var(--u)*.8);
+         padding: calc(var(--u)*3.4) calc(var(--u)*3.6); box-shadow: 0 calc(var(--u)*2) calc(var(--u)*6) rgba(0,0,0,.35); flex: none; }
+  .portrait .doc { width: calc(var(--u)*84); }
+  .doc .tag { font-size: calc(var(--u)*1.7); font-weight: 700; color: var(--shed); letter-spacing: .04em; }
+  .doc h2 { font-family: "Barlow Condensed"; font-size: calc(var(--u)*4.6); line-height: 1; margin: calc(var(--u)*1) 0 calc(var(--u)*2); }
+  .doc table { width: 100%; border-collapse: collapse; font-size: calc(var(--u)*1.9); }
+  .doc td { padding: calc(var(--u)*.9) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .doc td:first-child { color: var(--muted); width: 44%; }
+  .portrait .doc table { font-size: calc(var(--u)*2.8); }
+  .portrait .doc h2 { font-size: calc(var(--u)*6); }
+  .portrait .doc .tag { font-size: calc(var(--u)*2.4); }
+  .ok { margin-top: calc(var(--u)*1.8); background: var(--mint); color: var(--deep); font-weight: 700;
+        padding: calc(var(--u)*1.2) calc(var(--u)*1.4); border-radius: calc(var(--u)*.6); font-size: calc(var(--u)*1.9); }
+  .portrait .ok { font-size: calc(var(--u)*2.8); }
+  .row { opacity: 0; }
+  /* alerts */
+  .alerts { width: calc(var(--u)*66); display: flex; flex-direction: column; gap: calc(var(--u)*1.8); flex: none; }
+  .portrait .alerts { width: calc(var(--u)*86); }
+  .alert { background: var(--paper); color: var(--ink); border-radius: calc(var(--u)*1.2); padding: calc(var(--u)*1.8) calc(var(--u)*2.2);
+           border-left: calc(var(--u)*1) solid var(--amber); box-shadow: 0 calc(var(--u)*1) calc(var(--u)*3) rgba(0,0,0,.3); opacity: 0; }
+  .alert b { display: block; font-size: calc(var(--u)*2.6); font-family: "Barlow Condensed"; font-weight: 700; }
+  .alert span { font-size: calc(var(--u)*1.9); color: var(--muted); }
+  .portrait .alert b { font-size: calc(var(--u)*3.8); }
+  .portrait .alert span { font-size: calc(var(--u)*2.8); }
+  .alert.red { border-left-color: #c2410c; }
+  /* cta */
+  #s6 { flex-direction: column; align-items: flex-start; }
+  #s6 .brand { font-family: "Barlow Condensed"; font-weight: 700; font-size: calc(var(--u)*16); line-height: .9; }
+  #s6 .what { font-size: calc(var(--u)*3.8); color: #e3ebe6; margin: calc(var(--u)*2) 0 calc(var(--u)*5); }
+  #s6 .btn { background: var(--amber); color: var(--ink); font-weight: 700; font-size: calc(var(--u)*4);
+             padding: calc(var(--u)*2) calc(var(--u)*3.4); border-radius: calc(var(--u)*.8); }
+  #s6 .url { margin-top: calc(var(--u)*3); font-size: calc(var(--u)*3.1); color: #e3ebe6; }
+  .portrait #s6 .brand { font-size: calc(var(--u)*20); }
+  .portrait #s6 .what { font-size: calc(var(--u)*5.2); }
+  .portrait #s6 .btn { font-size: calc(var(--u)*5.4); }
+  .portrait #s6 .url { font-size: calc(var(--u)*4.2); }
+</style>
+</head>
+<body>
+<div class="stage"><div class="pipe"></div>
+
+  <section class="scene" id="s1">
+    <div class="big" id="count">0</div>
+    <div class="lead" id="s1lead">NYC buildings have a sidewalk shed up right now.</div>
+    <p class="law" id="s1law">DOB expects to start Local Law 48 fines in early 2027: by the foot, for every month a
+      long-standing shed shows no work in progress. Every renewal needs a 90&#8209;day progress report.</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="cap" id="s2cap"><h1>One photo a week. That's the whole job.</h1>
+      <p>Your foreman texts a photo with the shed's code. No app to install, no forms.</p></div>
+    <div class="phone"><div class="screen">
+      <div class="chathead"><div class="avatar">SS</div>Smart Shed</div>
+      <div class="msgs">
+        <div class="b me" id="m1"><div class="photo"></div>K7Q2 repointing 3rd floor, 4 masons</div>
+        <div class="b bot" id="m2"><span class="dots"><span></span><span></span><span></span></span></div>
+        <div class="b bot" id="m3"><span class="lock">Logged and locked</span> for K7Q2, 250 Sample Ave:<br>
+          Work in progress: repointing 3rd floor, 4 masons.<br>Location checked: on site.</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="cap" id="s3cap"><h1>Rather talk? Send a voice note.</h1>
+      <p>In English or Spanish. It becomes text in the log, sealed with the photo.</p></div>
+    <div class="phone"><div class="screen">
+      <div class="chathead"><div class="avatar">SS</div>Smart Shed</div>
+      <div class="msgs">
+        <div class="b bot" id="v0" style="opacity:1"><span class="lock">Logged and locked</span> for K7Q2, 250 Sample Ave.</div>
+        <div class="b me" id="v1"><div style="display:flex;align-items:center;gap:10px"><div class="play"></div>
+          <div class="wave" id="wave"></div><span>0:12</span></div></div>
+        <div class="b bot" id="v2">Added your voice note to K7Q2's entry and locked it:<br>
+          <em>"We finished the third floor today, scaffold goes up one lift tomorrow."</em><br>
+          <span style="color:#4c5a52">(from Spanish)</span></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="cap" id="s4cap"><h1>The 90-day report writes itself.</h1>
+      <p>Three weeks before each renewal, a progress report draft goes to your engineer to review.</p></div>
+    <div class="doc" id="doc">
+      <div class="tag">DRAFT FOR REVIEW</div>
+      <h2>90-day progress report: 250 Sample Ave</h2>
+      <table>
+        <tr class="row"><td>Weeks logged</td><td><b>12 of 12</b></td></tr>
+        <tr class="row"><td>Work in progress</td><td>Masonry repointing, floors 9 to 3; lintels 6 to 8</td></tr>
+        <tr class="row"><td>Weeks with no work</td><td>2 (weather, brick delivery)</td></tr>
+        <tr class="row"><td>Photos</td><td>12, each fingerprinted and dated</td></tr>
+        <tr class="row"><td>Permit renewal</td><td>Dec 28</td></tr>
+      </table>
+      <div class="ok row">Record check passed: no entry changed since it was logged.</div>
+    </div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="cap" id="s5cap"><h1>Warned before every date.</h1>
+      <p>Renewals, report deadlines and Local Law 48 rate increases, for every shed you track.</p></div>
+    <div class="alerts">
+      <div class="alert" id="a1"><b>Permit renewal in 21 days</b><span>250 Sample Ave. Report draft attached.</span></div>
+      <div class="alert red" id="a2"><b>Rate rises to $100 per foot on Jun 1</b><span>18 Example St has been up almost 3 years.</span></div>
+      <div class="alert" id="a3"><b>No photo yet this week for 2 sheds</b><span>Your foremen got a reminder this morning.</span></div>
+    </div>
+  </section>
+
+  <section class="scene" id="s6">
+    <div class="brand">Smart Shed</div>
+    <p class="what">Weekly shed logs, 90-day report drafts and penalty alerts for NYC sidewalk sheds.</p>
+    <div class="btn">Free for 30 days</div>
+    <p class="url">Look up any shed: <span style="white-space:nowrap">raresoulscom-wq.github.io/smartshed</span></p>
+  </section>
+</div>
+<script>
+  const COUNT = 6212;
+  const SCENES = [["s1", 0, 5], ["s2", 5, 10.5], ["s3", 10.5, 15.5], ["s4", 15.5, 21.5], ["s5", 21.5, 26], ["s6", 26, 30]];
+  if (innerHeight > innerWidth) document.body.classList.add("portrait");
+  const wave = document.getElementById("wave");
+  [3,6,9,5,11,8,4,10,7,12,6,9,4,7,10,5,8,3].forEach(h => { const i = document.createElement("i"); i.style.height = h * 7 + "%"; wave.appendChild(i); });
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const ease = x => 1 - Math.pow(1 - clamp(x), 3);
+  const show = (id, t, at, dur = .45, dy = 2) => {      // fade + rise in at time `at`
+    const el = typeof id === "string" ? document.getElementById(id) : id, p = ease((t - at) / dur);
+    el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}vmin)`;
+  };
+  window.render = function (t) {
+    for (const [id, a, b] of SCENES) {
+      const el = document.getElementById(id);
+      const v = t >= a && t < b;
+      el.style.display = v ? "flex" : "none";
+      if (v) el.style.opacity = Math.min(clamp((t - a) / .4), id === "s6" ? 1 : clamp((b - t) / .4));
+    }
+    // 1: the count
+    document.getElementById("count").textContent = Math.round(COUNT * ease((t - .2) / 1.6)).toLocaleString("en-US");
+    show("s1lead", t, 1.0); show("s1law", t, 2.2);
+    // 2: photo, typing, logged
+    show("s2cap", t, 5.2); show("m1", t, 6.0, .5, 4);
+    const typing = t >= 7.2 && t < 8.2; document.getElementById("m2").style.display = typing ? "block" : "none";
+    if (typing) show("m2", t, 7.2, .2, 1);
+    document.getElementById("m3").style.display = t >= 8.2 ? "block" : "none"; show("m3", t, 8.2, .45, 3);
+    // 3: voice note
+    show("s3cap", t, 10.7); show("v1", t, 11.4, .5, 4); show("v2", t, 13.0, .5, 3);
+    [...wave.children].forEach((bar, i) => { bar.style.opacity = t > 11.6 + i * .06 ? 1 : .3; });
+    // 4: report
+    show("s4cap", t, 15.7); show("doc", t, 16.0, .6, 5);
+    document.querySelectorAll("#s4 .row").forEach((r, i) => show(r, t, 16.7 + i * .45, .35, 1));
+    // 5: alerts
+    show("s5cap", t, 21.7); show("a1", t, 22.2, .45, 4); show("a2", t, 23.0, .45, 4); show("a3", t, 23.8, .45, 4);
+    // 6: call to action
+    document.querySelectorAll("#s6 > *").forEach((el, i) => show(el, t, 26.2 + i * .35));
+  };
+  render(0);
+</script>
+</body>
+</html>
