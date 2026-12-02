@@ -95,6 +95,15 @@
     padding: 14px 22px; border-radius: 4px; }
   .btn:hover { background: #ffc81f; }
 
+  .hero.personal form.placard { display: none; }
+  .hero.personal .wrap { grid-template-columns: 1fr; padding-bottom: 56px; }
+  .hero.personal h1 { max-width: 22ch; }
+  button.linkish { font: inherit; color: #fff; background: none; border: 0; padding: 0; text-decoration: underline;
+    text-underline-offset: 3px; cursor: pointer; }
+  .tablewrap { overflow-x: auto; margin-top: 16px; }
+  table.summary { border-collapse: collapse; width: 100%; font-size: 15px; }
+  table.summary th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--ink); padding: 8px 12px 8px 0; }
+  table.summary td { border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0; vertical-align: top; }
   .notes { border-top: 1px solid var(--line); padding-top: 48px; padding-bottom: 64px; }
   .notes h2 { font: 700 30px/1 var(--display); margin: 0 0 12px; color: var(--shed-deep); }
   .notes ul { margin: 0; padding-left: 20px; max-width: 72ch; }
@@ -234,7 +243,7 @@
   function groupJobs(rows, wantStreet) {
     const jobs = new Map();
     for (const r of rows) {
-      if (!streetMatches(wantStreet, r.street_name)) continue;
+      if (wantStreet && !streetMatches(wantStreet, r.street_name)) continue;
       const k = r.job_filing_number;
       if (!k) continue;
       const j = jobs.get(k) || {job: k, first: null, exp: null, signedOff: false, rows: []};
@@ -308,6 +317,61 @@
     return el;
   }
 
+  const binOf = j => String(pick(j.rows, "bin")).split(".")[0];
+
+  async function loadFacades(jobs) {
+    const bins = [...new Set(jobs.map(binOf).filter(x => /^\d{7}$/.test(x)))];
+    const facades = {};
+    if (!bins.length) return facades;
+    try {
+      const f = await soda("xubg-57si", {"$select": "bin,current_status,filing_date,cycle,qewi_bus_name",
+        "$where": `bin in(${bins.map(x => `'${x}'`).join(",")})`, "$limit": "1000"});
+      // latest cycle wins, then latest filing date (some filings have no date)
+      const rank = r => [parseInt(r.cycle, 10) || 0, String(r.filing_date || "")];
+      const newer = (a, b) => { const x = rank(a), y = rank(b); return x[0] !== y[0] ? x[0] > y[0] : x[1] > y[1]; };
+      for (const r of f) { const k = String(r.bin).split(".")[0]; if (!facades[k] || newer(r, facades[k])) facades[k] = r; }
+    } catch (e) { /* facade status is a bonus; the shed dates still show */ }
+    return facades;
+  }
+
+  // A personal link from an email: ?for=Company&bins=1234567,2345678 shows every listed building's sheds.
+  async function lookupBins(name, bins) {
+    document.querySelector(".hero h1").textContent = name ? `${name}: your shed dates` : "Your shed dates";
+    const hero = document.querySelector(".hero"), hp = hero.querySelector("p");
+    hero.classList.add("personal");
+    hp.textContent = "Renewal and penalty dates for each sidewalk shed, from today's DOB permit data. ";
+    const other = document.createElement("button");
+    other.type = "button"; other.className = "linkish"; other.textContent = "Check another address";
+    other.addEventListener("click", () => { hero.classList.remove("personal"); form.h.focus(); });
+    hp.appendChild(other);
+    out.innerHTML = `<p class="status">Checking DOB permits for ${bins.length} building${bins.length > 1 ? "s" : ""}…</p>`;
+    try {
+      const rows = await soda("rbx6-tga4", {
+        "$select": "job_filing_number,house_no,street_name,borough,bin,issued_date,expired_date,permit_status,applicant_business_name,job_description",
+        "$where": `work_type='Sidewalk Shed' AND bin in(${bins.map(x => `'${x}'`).join(",")})`,
+        "$limit": "5000"});
+      const active = groupJobs(rows, null).filter(j => j.exp && j.exp >= today && !j.signedOff).sort((a, b) => a.first - b.first);
+      if (!active.length) {
+        out.innerHTML = `<p class="status">None of these buildings has an active sidewalk shed permit today.</p>`;
+        return;
+      }
+      const facades = await loadFacades(active);
+      const nb = new Set(active.map(binOf)).size;
+      const rowsHtml = active.map((j, i) => {
+        const r0 = j.rows[0], d180 = new Date(j.first.getTime() + 180 * DAY);
+        const rateNow = today >= d180 ? `$${rate(j.first, today)}/ft/mo` : "not yet";
+        return `<tr><td><a href="#shed-${i}">${esc(r0.house_no)} ${esc(niceStreet(r0.street_name))}</a>, ${esc(niceStreet(r0.borough))}</td>`
+          + `<td>${esc(ago(j.first))}</td><td>${j.exp ? esc(fmt(j.exp)) : ""}</td><td>${rateNow}</td></tr>`;
+      }).join("");
+      out.innerHTML = `<p class="status">${active.length} active shed${active.length > 1 ? "s" : ""} at ${nb} building${nb > 1 ? "s" : ""}, longest-standing first. "Rate now" is the Local Law 48 penalty per foot of shed for a month with no work in progress.</p>
+        <div class="tablewrap"><table class="summary"><thead><tr><th>Building</th><th>Shed up</th><th>Permit expires</th><th>Rate now</th></tr></thead>
+        <tbody>${rowsHtml}</tbody></table></div>`;
+      active.forEach((j, i) => { const el = render(j, facades[binOf(j)]); el.id = `shed-${i}`; out.appendChild(el); });
+    } catch (e) {
+      out.innerHTML = `<p class="status err">City data didn't answer (${esc(e.message)}). Try again in a minute.</p>`;
+    }
+  }
+
   async function lookup(h, s, b, push) {
     const house = h.toUpperCase().replace(/\s+/g, "");
     if (!BOROS.includes(b)) b = "MANHATTAN";
@@ -340,18 +404,7 @@
         return;
       }
       out.innerHTML = `<p class="status">${active.length === 1 ? "One active shed" : active.length + " active sheds"} at this address.</p>`;
-      const bins = [...new Set(active.map(j => String(pick(j.rows, "bin")).split(".")[0]).filter(x => /^\d{7}$/.test(x)))];
-      let facades = {};
-      if (bins.length) {
-        try {
-          const f = await soda("xubg-57si", {"$select": "bin,current_status,filing_date,cycle,qewi_bus_name",
-            "$where": `bin in(${bins.map(x => `'${x}'`).join(",")})`, "$limit": "200"});
-          // latest cycle wins, then latest filing date (some filings have no date)
-          const rank = r => [parseInt(r.cycle, 10) || 0, String(r.filing_date || "")];
-          const newer = (a, b) => { const x = rank(a), y = rank(b); return x[0] !== y[0] ? x[0] > y[0] : x[1] > y[1]; };
-          for (const r of f) { const k = String(r.bin).split(".")[0]; if (!facades[k] || newer(r, facades[k])) facades[k] = r; }
-        } catch (e) { /* facade status is a bonus; the shed dates still show */ }
-      }
+      const facades = await loadFacades(active);
       for (const j of active) out.appendChild(render(j, facades[String(pick(j.rows, "bin")).split(".")[0]]));
     } catch (e) {
       out.innerHTML = `<p class="status err">City data didn't answer (${esc(e.message)}). Try again in a minute.</p>`;
@@ -362,7 +415,10 @@
 
   form.addEventListener("submit", ev => { ev.preventDefault(); lookup(form.h.value, form.s.value, form.b.value, true); });
   const q = new URLSearchParams(location.search);
-  if (q.get("h") && q.get("s")) {
+  const qBins = [...new Set((q.get("bins") || "").split(",").map(x => x.trim()).filter(x => /^\d{7}$/.test(x)))].slice(0, 60);
+  if (qBins.length) {
+    lookupBins((q.get("for") || "").replace(/\s+/g, " ").trim().slice(0, 60), qBins);
+  } else if (q.get("h") && q.get("s")) {
     form.h.value = q.get("h"); form.s.value = q.get("s");
     if (BOROS.includes((q.get("b") || "").toUpperCase())) form.b.value = q.get("b").toUpperCase();
     lookup(form.h.value, form.s.value, form.b.value, false);
