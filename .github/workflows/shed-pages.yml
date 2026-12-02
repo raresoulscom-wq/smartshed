@@ -1,0 +1,46 @@
+name: shed pages (one page per NYC building with a sidewalk shed)
+
+# Public NYC Open Data only; no secrets. Runs after the city's overnight data refresh.
+on:
+  schedule:
+    - cron: "37 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: shed-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build pages
+        run: python tools/build_pages.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save changes
+        id: save
+        run: |
+          git config user.name "smartshed-bot"
+          git config user.email "smartshed-bot@users.noreply.github.com"
+          git add sheds sitemap.xml
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "Shed pages: $(date -u +%Y-%m-%d)"
+          git push -q
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Publish
+        if: steps.save.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # pushes made with this token don't always start a Pages build, so ask for one
+          curl -sS -o /dev/null -w "pages build request: %{http_code}\n" -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
