@@ -13,6 +13,7 @@ import argparse
 import hashlib
 import html
 import json
+import time
 import re
 import sys
 import urllib.parse
@@ -38,8 +39,14 @@ e = html.escape
 def soda(dataset, params):
     url = f"{API}{dataset}.json?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"User-Agent": "SmartShedPages/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.loads(r.read())
+    for attempt in range(4):              # the city's API sometimes answers 503 for a minute
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return json.loads(r.read())
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError) as err:
+            if attempt == 3 or (isinstance(err, urllib.error.HTTPError) and err.code < 500 and err.code != 429):
+                raise
+            time.sleep(30 * (attempt + 1))
 
 
 def fetch_active(today: date) -> list[dict]:

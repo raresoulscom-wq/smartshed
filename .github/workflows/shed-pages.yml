@@ -29,6 +29,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build pages
+        shell: bash   # pipefail: a failed build must fail the step, not hide behind tee
         run: python tools/build_pages.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save changes
         id: save
