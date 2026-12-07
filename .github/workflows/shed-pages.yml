@@ -51,6 +51,10 @@ jobs:
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds"
       - name: Tell search engines (IndexNow)
-        if: steps.save.outputs.changed == 'yes' || inputs.all_pages
+        if: steps.save.outputs.changed == 'yes' || inputs.all_pages || hashFiles('indexnow.ok') == ''
         continue-on-error: true
-        run: python tools/indexnow.py ${{ inputs.all_pages && '--all' || '' }}
+        run: |
+          python tools/indexnow.py ${{ inputs.all_pages && '--all' || '' }}
+          if [ -f indexnow.ok ] && ! git ls-files --error-unmatch indexnow.ok >/dev/null 2>&1; then
+            git add indexnow.ok && git commit -q -m "IndexNow: all pages submitted" && git push -q
+          fi
