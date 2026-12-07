@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "37 11 * * *"
   workflow_dispatch:
+    inputs:
+      all_pages:
+        description: "Send every page to IndexNow (first time only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -44,3 +49,7 @@ jobs:
           curl -sS -o /dev/null -w "pages build request: %{http_code}\n" -X POST \
             -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/pages/builds"
+      - name: Tell search engines (IndexNow)
+        if: steps.save.outputs.changed == 'yes' || inputs.all_pages
+        continue-on-error: true
+        run: python tools/indexnow.py ${{ inputs.all_pages && '--all' || '' }}
