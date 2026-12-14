@@ -1014,9 +1014,9 @@
 "1001971": {
 "addr": "101 Franklin Street",
 "borough": "Manhattan",
-"first": "2022-04-18",
-"hash": "65a1779dc31d25b2ab59c1ab1413b99264438554",
-"lastmod": "2026-12-08",
+"first": "2026-12-07",
+"hash": "0ecb37c2fbe072b1c05ac92607b34b3780e37a61",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/101-franklin-street.html",
 "status": "active"
 },
@@ -1160,11 +1160,12 @@
 "1002294": {
 "addr": "34 Walker Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-04-25",
-"hash": "38b9fe090bbeef6bf5761682b4b52503aa9bd7d4",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/34-walker-street.html",
-"status": "active"
+"status": "ended"
 },
 "1002341": {
 "addr": "276 Canal Street",
@@ -3677,11 +3678,12 @@
 "1009526": {
 "addr": "36 West 11 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-06-24",
-"hash": "4bcf3969654b44f21a976b1acb36f9f5d7422a11",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/36-west-11-street.html",
-"status": "active"
+"status": "ended"
 },
 "1009539": {
 "addr": "40 5 Avenue",
@@ -5478,11 +5480,12 @@
 "1014448": {
 "addr": "222 West 37 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "f401b3d999b233bfef8f2bdd6c3499005f5a475c",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/222-west-37-street.html",
-"status": "active"
+"status": "ended"
 },
 "1014460": {
 "addr": "512 7 Avenue",
@@ -5542,11 +5545,12 @@
 "1014509": {
 "addr": "250 West 40 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "01bb8b7e9f328100acd52a3401de3d4a90171bc7",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/250-west-40-street.html",
-"status": "active"
+"status": "ended"
 },
 "1014522": {
 "addr": "135 West 14 Street",
@@ -7893,11 +7897,12 @@
 "1022562": {
 "addr": "1435 Broadway",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-09-12",
-"hash": "5568c9e3e57b9f061c03e085bf04ca316b3be7cc",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/1435-broadway.html",
-"status": "active"
+"status": "ended"
 },
 "1022563": {
 "addr": "1440 Broadway",
@@ -8612,11 +8617,12 @@
 "1025442": {
 "addr": "330 West 56 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2026-03-10",
-"hash": "52e69bcabd587102e1cc031f49a9e4c9edbbf60b",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/330-west-56-street.html",
-"status": "active"
+"status": "ended"
 },
 "1025443": {
 "addr": "342 West 56 Street",
@@ -9743,9 +9749,9 @@
 "1031100": {
 "addr": "375 West End Avenue",
 "borough": "Manhattan",
-"first": "2022-03-01",
-"hash": "ae7549d8e420a42ac774c42755019c68a8423a27",
-"lastmod": "2026-12-02",
+"first": "2026-10-06",
+"hash": "40baf95ec5e530eeb4d98c1358d1e0b606fc9a2b",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/375-west-end-avenue.html",
 "status": "active"
 },
@@ -17594,11 +17600,12 @@
 "1057495": {
 "addr": "102 West 119 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2023-11-08",
-"hash": "05030098bf0c0492e49c97cae2a2bda01d5435c7",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/102-west-119-street.html",
-"status": "active"
+"status": "ended"
 },
 "1057519": {
 "addr": "1971 7 Avenue",
@@ -19605,11 +19612,12 @@
 "1063424": {
 "addr": "70 Haven Avenue",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2026-06-23",
-"hash": "451f745dfa223b1cc623a90574501dd95007db94",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/70-haven-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "1063451": {
 "addr": "2 South Pinehurst Avenue",
@@ -20079,8 +20087,8 @@
 "addr": "590 Fort Washington Avenue",
 "borough": "Manhattan",
 "first": "2026-08-05",
-"hash": "7c3a55dcaa5951ed17f531937e0b5c24c55c6f7e",
-"lastmod": "2026-12-05",
+"hash": "1b7c2ecd924b455d27fa39f0b8b5fac9fe20604e",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/590-fort-washington-avenue.html",
 "status": "active"
 },
@@ -22571,11 +22579,12 @@
 "1080673": {
 "addr": "40 West 23 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "b531ad43c8ff321c1c9c88843204bfd03116276f",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/40-west-23-street.html",
-"status": "active"
+"status": "ended"
 },
 "1080677": {
 "addr": "49 West 23 Street",
@@ -22688,47 +22697,52 @@
 "1081044": {
 "addr": "2241 Broadway",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2024-07-29",
-"hash": "c283bbf470ebf3c73949315745f615b2a7511d0a",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/2241-broadway.html",
-"status": "active"
+"status": "ended"
 },
 "1081045": {
 "addr": "2243 Broadway",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-07-14",
-"hash": "7d93ea75ad48cc0b48996d806f717bdffc7f84d3",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/2243-broadway.html",
-"status": "active"
+"status": "ended"
 },
 "1081046": {
 "addr": "2245 Broadway",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-07-14",
-"hash": "d849ec6ecdba13410cfdb149e0c548afceea61a9",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/2245-broadway.html",
-"status": "active"
+"status": "ended"
 },
 "1081047": {
 "addr": "2247 Broadway",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-07-14",
-"hash": "fa03f9ffe2658a8f1bd99d619143a3283d29ec25",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/2247-broadway.html",
-"status": "active"
+"status": "ended"
 },
 "1081048": {
 "addr": "2249 Broadway",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-07-14",
-"hash": "560620d6f748e4b2241391b14441cbe841733cec",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/2249-broadway.html",
-"status": "active"
+"status": "ended"
 },
 "1081114": {
 "addr": "2130 Madison Avenue",
@@ -22942,11 +22956,12 @@
 "1081549": {
 "addr": "218 West 17 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "f9e2aa7379ae4b2442ca789f1f100b129c1f33eb",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/218-west-17-street.html",
-"status": "active"
+"status": "ended"
 },
 "1081564": {
 "addr": "159 East 126 Street",
@@ -24311,11 +24326,12 @@
 "1084520": {
 "addr": "2965 8 Avenue",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-06-17",
-"hash": "bc94d6b91ae4868ea2c90be2a9ca6e0b244016cf",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/2965-8-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "1084521": {
 "addr": "2991 Frederick Douglass Boulevard",
@@ -24590,11 +24606,12 @@
 "1085495": {
 "addr": "1051 Riverside Drive",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-04-11",
-"hash": "82b12faf5462c8ef8b9625ccc74d7985210b4616",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/1051-riverside-drive.html",
-"status": "active"
+"status": "ended"
 },
 "1085588": {
 "addr": "550 First Avenue",
@@ -26295,11 +26312,12 @@
 "1091034": {
 "addr": "338 East 100 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-14",
 "first": "2025-03-06",
-"hash": "7a8dd8efa24e679cc52f8e3931125b5b66f8d807",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/manhattan/338-east-100-street.html",
-"status": "active"
+"status": "ended"
 },
 "1091053": {
 "addr": "478 REAR 1 Avenue",
@@ -27263,11 +27281,12 @@
 "2002074": {
 "addr": "385 East 167 Street",
 "borough": "Bronx",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "6056f58edd6a6f78479fe07a6624b3cdc1bea131",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/bronx/385-east-167-street.html",
-"status": "active"
+"status": "ended"
 },
 "2002161": {
 "addr": "1230 Teller Avenue",
@@ -33843,11 +33862,12 @@
 "2084176": {
 "addr": "3660 Oxford Avenue",
 "borough": "Bronx",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "5b03ec30478461f0e8fce6acf1cf288833e25e97",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/bronx/3660-oxford-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "2084177": {
 "addr": "3656 Johnson Avenue",
@@ -34214,11 +34234,12 @@
 "2091099": {
 "addr": "350 East 143 Street",
 "borough": "Bronx",
+"ended_on": "2026-12-14",
 "first": "2020-02-28",
-"hash": "0381ec398aa20302483202fe54edf28727e877b0",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/bronx/350-east-143-street.html",
-"status": "active"
+"status": "ended"
 },
 "2091100": {
 "addr": "383 East 141 Street",
@@ -39337,11 +39358,12 @@
 "3028002": {
 "addr": "809 Bergen Street",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "22e1f7fa9754fa73b3df799dcace8a31b8c0f55c",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/809-bergen-street.html",
-"status": "active"
+"status": "ended"
 },
 "3028025": {
 "addr": "879 Bergen Street",
@@ -41165,11 +41187,12 @@
 "3056601": {
 "addr": "895 Fulton Street",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-03-20",
-"hash": "10918910600d1db637f862a813882c9a9f6e0d1e",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/895-fulton-street.html",
-"status": "active"
+"status": "ended"
 },
 "3056653": {
 "addr": "477 Washington Avenue",
@@ -45994,11 +46017,12 @@
 "3245129": {
 "addr": "3133 Brighton 7 Street",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "395913879ebac5d042899d558d5870ed0f8dd2ee",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/3133-brighton-7-street.html",
-"status": "active"
+"status": "ended"
 },
 "3245137": {
 "addr": "1208 Surf Avenue",
@@ -47370,11 +47394,12 @@
 "3325972": {
 "addr": "102 Moore Street",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "aca0c58c952929e7048d4fc3590ba5ac2a766c78",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/102-moore-street.html",
-"status": "active"
+"status": "ended"
 },
 "3325981": {
 "addr": "249 Varet Street",
@@ -47777,20 +47802,22 @@
 "3328136": {
 "addr": "435 Alabama Avenue",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "7dd6c3cc84c4a5dc8f3544c229dbc6b1318d66e1",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/435-alabama-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "3328137": {
 "addr": "443 Alabama Avenue",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "c024454fd732efcf8ea594cc33137c1e5f5362e8",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/443-alabama-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "3328199": {
 "addr": "2177 Albermarle Road",
@@ -47831,11 +47858,12 @@
 "3328821": {
 "addr": "234 Bay Ridge Avenue",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "ae84a9d1a9ebe8c6016ff9686d6ef4d943f7d425",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/234-bay-ridge-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "3328825": {
 "addr": "441 Ovington Avenue",
@@ -49832,11 +49860,12 @@
 "3397135": {
 "addr": "280 Ashland Place",
 "borough": "Brooklyn",
+"ended_on": "2026-12-14",
 "first": "2026-09-14",
-"hash": "c182982cfe12036361cc5ef76b9e8d27f5381fb3",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-14",
 "path": "sheds/brooklyn/280-ashland-place.html",
-"status": "active"
+"status": "ended"
 },
 "3397489": {
 "addr": "212 South Oxford Street",
