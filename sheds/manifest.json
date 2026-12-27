@@ -8296,11 +8296,12 @@
 "1024683": {
 "addr": "229 West 42 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "3de8a5838084b9aac20c3b819cf9b9c1210b498b",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/manhattan/229-west-42-street.html",
-"status": "active"
+"status": "ended"
 },
 "1024684": {
 "addr": "215 West 42 Street",
@@ -8921,11 +8922,12 @@
 "1026625": {
 "addr": "450 West 49 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "bde0551ef23665b921890967fd00c9afeef9b539",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/manhattan/450-west-49-street.html",
-"status": "active"
+"status": "ended"
 },
 "1026646": {
 "addr": "439 West 49 Street",
@@ -22404,11 +22406,12 @@
 "1078880": {
 "addr": "361 West 47 Street",
 "borough": "Manhattan",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "9fa1a03042df8a9cab733385f09630484898092e",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/manhattan/361-west-47-street.html",
-"status": "active"
+"status": "ended"
 },
 "1078893": {
 "addr": "325 West 52 Street",
@@ -27543,8 +27546,8 @@
 "addr": "1937 1 Avenue",
 "borough": "Manhattan",
 "first": "2026-10-30",
-"hash": "adec1ea5f79550e3df6fa91e03f1356da9d16851",
-"lastmod": "2026-12-02",
+"hash": "c7e0c5c72d32f668bd0b00d2214f8b2561c952cd",
+"lastmod": "2026-12-27",
 "path": "sheds/manhattan/1937-1-avenue.html",
 "status": "active"
 },
@@ -40126,11 +40129,12 @@
 "3019574": {
 "addr": "701 Sackett Street",
 "borough": "Brooklyn",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "8e2429bc876c67eaa6223ad4f37ce85dafb17c4b",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/brooklyn/701-sackett-street.html",
-"status": "active"
+"status": "ended"
 },
 "3019622": {
 "addr": "116 Lincoln Place",
@@ -40583,11 +40587,12 @@
 "3026124": {
 "addr": "355 7 Avenue",
 "borough": "Brooklyn",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "54a0d2fcc4ad1c242a52f9422741cfa1f12478c0",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/brooklyn/355-7-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "3026611": {
 "addr": "195 Prospect Park West",
@@ -51102,11 +51107,12 @@
 "3343196": {
 "addr": "1186 Putnam Avenue",
 "borough": "Brooklyn",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "a25d92c6c552f615ad63aa68cd43ba5066ff9538",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/brooklyn/1186-putnam-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "3343250": {
 "addr": "760 Eldert Lane",
@@ -55162,11 +55168,12 @@
 "4030836": {
 "addr": "54-21 Roosevelt Avenue",
 "borough": "Queens",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "cf174f99fc84b0ba1bccb78f0d2b8ed165965f64",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/queens/54-21-roosevelt-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "4030881": {
 "addr": "52-19 Queens Boulevard",
@@ -59123,11 +59130,12 @@
 "4439352": {
 "addr": "135-08 Liberty Avenue",
 "borough": "Queens",
+"ended_on": "2026-12-27",
 "first": "2025-12-26",
-"hash": "6400b660fd695c8eba187e80420b2d4471382903",
-"lastmod": "2026-12-02",
+"hash": "",
+"lastmod": "2026-12-27",
 "path": "sheds/queens/135-08-liberty-avenue.html",
-"status": "active"
+"status": "ended"
 },
 "4439438": {
 "addr": "222-01 56 Avenue",
